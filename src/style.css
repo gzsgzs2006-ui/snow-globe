@@ -1,0 +1,138 @@
+:root { color-scheme: dark; background: #060f1c; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { overscroll-behavior: none; }
+#world { width: 100%; height: 100%; min-height: 100svh; background: #060f1c; }
+#scene { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; outline: none; }
+#scene:active { cursor: grabbing; }
+#scene:focus-visible { outline: 1px solid #8fa5bc66; outline-offset: -5px; }
+#fallback { position: fixed; inset: 0; margin: auto; width: min(80%, 32rem); height: max-content; font: 14px/1.8 system-ui, sans-serif; color: #c4d1df; text-align: center; }
+#winter-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#winter-intro[data-stage="covering"], #winter-intro[data-stage="revealing"] { cursor: default; }
+#winter-intro:focus-visible { outline: 1px solid #b4c6dc55; outline-offset: -7px; }
+.intro-greeting {
+  position: absolute;
+  inset: 42% 0 auto;
+  color: #e3dac7;
+  font: 400 clamp(1rem, 1.42vw, 1.32rem)/1.35 Baskerville, "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
+  letter-spacing: .19em;
+  text-align: center;
+  text-shadow: 0 1px 15px #08182e;
+  opacity: var(--greeting-opacity, .76);
+  pointer-events: none;
+}
+#winter-controls {
+  position: fixed;
+  right: calc(clamp(12px, 2vw, 30px) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(12px, 2.4vh, 26px) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.winter-control {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #c7d6e328;
+  border-radius: 999px;
+  background: #101e33aa;
+  color: #e3dfd5;
+  font: 400 .81rem/1 "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  letter-spacing: .15em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.winter-control:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+}
+#winter-replay:not([hidden]), #winter-weather:not([hidden]) { animation: controls-appear .75s ease both; }
+.winter-control:hover, .winter-control:focus-visible, .weather-trigger[aria-expanded="true"] {
+  background: #182842ed;
+  border-color: #cbdae68a;
+  color: #fff4df;
+}
+.winter-control:focus-visible { outline: 1px solid #d1dce5; outline-offset: 3px; }
+.replay-arrow { font: 400 1.06rem/1 Georgia, serif; opacity: .72; }
+#winter-weather { position: relative; }
+.weather-trigger {
+  justify-content: center;
+  min-width: 92px;
+}
+.weather-chevron {
+  width: 5px;
+  height: 5px;
+  margin: 2px 0 0 1px;
+  border: solid currentColor;
+  border-width: 1px 0 0 1px;
+  opacity: .65;
+  transform: rotate(45deg);
+}
+.weather-trigger[aria-expanded="true"] .weather-chevron {
+  margin-top: -2px;
+  transform: rotate(225deg);
+}
+#winter-weather-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  min-width: 122px;
+  max-height: calc(100dvh - 78px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid #c7d6e337;
+  border-radius: 15px;
+  background: #0f2037ed;
+  box-shadow: 0 10px 28px #06101e36;
+  backdrop-filter: blur(12px);
+}
+#winter-weather-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #e3dfd5;
+  font: 400 .84rem/1 "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  letter-spacing: .12em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#winter-weather-options button[aria-pressed="true"] { background: #c7daf018; color: #f6ebd5; }
+#winter-weather-options button:hover { background: #c7daf026; }
+#winter-weather-options button:focus-visible {
+  outline: 1px solid #b6c8dd;
+  outline-offset: -2px;
+}
+#winter-weather-options button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid #afbfd070;
+  border-radius: 50%;
+}
+#winter-weather-options button[aria-pressed="true"]::before { border-color: #ddcbaa; background: #ddcbaa; }
+@keyframes controls-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .winter-control, #winter-replay:not([hidden]), #winter-weather:not([hidden]) { animation: none; transition: none; }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060f1c" />
+    <meta name="description" content="A small winter world, held in glass. An interactive three-dimensional Christmas snow globe." />
+    <link rel="icon" type="image/svg+xml" href="/snowflake.svg" />
+    <title>Snow Globe · Winter Dream</title>
+  </head>
+  <body>
+    <main id="world" aria-label="拖动雪景可绕水晶球一整圈，上下拖动可改变观看高度。拖动玻璃还能转动球内村庄，滚轮或双指缩放，双指同时轻点回到正面，双击球体扬雪，点击树与小屋点灯。">
+      <canvas id="scene" tabindex="0" aria-label="三维圣诞水晶球。左右方向键环视，上下方向键升降镜头，加减键缩放，Home 回到正面，空格摇晃，T 点亮树灯，H 点亮小屋。"></canvas>
+      <button id="winter-intro" type="button" aria-label="轻触开启圣诞水晶球" hidden>
+        <span class="intro-greeting" aria-hidden="true">Merry Christmas</span>
+      </button>
+      <div id="winter-controls">
+        <div id="winter-weather" hidden>
+          <button class="winter-control weather-trigger" type="button" aria-label="天气模式，当前轻雪" aria-controls="winter-weather-options" aria-expanded="false">
+            <span class="weather-current">轻雪</span><span class="weather-chevron" aria-hidden="true"></span>
+          </button>
+          <div id="winter-weather-options" role="group" aria-label="天气模式" hidden>
+            <button type="button" data-mode="light" aria-pressed="true">轻雪</button>
+            <button type="button" data-mode="heavy" aria-pressed="false">大雪</button>
+            <button type="button" data-mode="blizzard" aria-pressed="false">暴风雪</button>
+          </div>
+        </div>
+        <button id="winter-replay" class="winter-control" type="button" aria-label="再入雪夜，重看开场" hidden>
+          <span aria-hidden="true" class="replay-arrow">↺</span>再入雪夜
+        </button>
+      </div>
+    </main>
+    <div id="fallback" role="alert" hidden>这个冬日小世界需要支持 WebGL 2 的浏览器。请启用硬件加速后重试。</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

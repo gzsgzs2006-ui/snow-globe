@@ -1,0 +1,19 @@
+{
+  "name": "snow-globe-winter-dream",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive, procedurally generated Christmas snow globe built with Three.js.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node tests/volumetric-pass.mjs && node tests/interaction-camera.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
