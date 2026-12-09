@@ -73,7 +73,7 @@ function createFigure({ coatColor, scarfColor, hairColor, hatColor, style, inner
   mesh(figure, new THREE.SphereGeometry(.139, 28, 20), skin, [0, .525, .006], [1, 1.04, .96]);
   for (const side of [-1, 1]) {
     mesh(figure, new THREE.SphereGeometry(.027, 12, 10), skin, [side * .132, .505, .005], [1, 1.12, .72]);
-    mesh(figure, new THREE.SphereGeometry(.012, 12, 10), eyes, [side * .048, .535, .133], [1, 1.12, .55]);
+    mesh(figure, new THREE.SphereGeometry(.014, 12, 10), eyes, [side * .048, .535, .133], [1, 1.12, .55]);
     mesh(figure, new THREE.SphereGeometry(.018, 12, 10), blush, [side * .083, .477, .119], [1.18, .72, .55]);
   }
   mesh(figure, new THREE.SphereGeometry(.010, 10, 8), skin, [0, .495, .139], [.9, .8, .7]);
@@ -124,7 +124,7 @@ function createFigure({ coatColor, scarfColor, hairColor, hatColor, style, inner
   return figure;
 }
 
-function createHeart() {
+function createHeartLantern() {
   const shape = new THREE.Shape();
   shape.moveTo(0, .045);
   shape.bezierCurveTo(-.045, .095, -.125, .050, 0, -.075);
@@ -134,37 +134,46 @@ function createHeart() {
     bevelSize: .008, bevelThickness: .006, curveSegments: 12,
   });
   const material = new THREE.MeshPhysicalMaterial({
-    color: '#ef9db4', emissive: '#a52d5c', emissiveIntensity: .38,
-    roughness: .22, metalness: .16, clearcoat: 1, clearcoatRoughness: .1,
+    color: '#df6677', emissive: '#ff604e', emissiveIntensity: .85,
+    roughness: .27, clearcoat: 1, clearcoatRoughness: .15,
   });
-  const heart = new THREE.Mesh(geometry, material);
-  heart.name = 'A little heart between the two figurines';
-  heart.position.set(0, .47, .17);
-  heart.scale.setScalar(.32);
-  heart.castShadow = true;
-  return heart;
+  const lantern = new THREE.Group();
+  lantern.name = 'Shared heart lantern';
+  const brass = new THREE.MeshStandardMaterial({
+    color: '#e6be83', metalness: .74, roughness: .28,
+  });
+  // The brass rim gives the glowing glass a readable silhouette at a distance.
+  mesh(lantern, geometry, brass, [0, 0, -.005], [1, 1, .64]);
+  mesh(lantern, geometry, material, [0, 0, .005], [.86, .86, .69]);
+  mesh(lantern, new THREE.CylinderGeometry(.021, .027, .016, 12), brass, [0, .052, .007]);
+  tube(lantern, [[-.021, .048, .007], [-.03, .093, .007], [0, .115, .007],
+    [.03, .093, .007], [.021, .048, .007]], brass, .005);
+  return lantern;
 }
 
 /** Two original miniature winter companions, posed together in the foreground. */
-export function createCoupleFigurines() {
+export function createCoupleFigurines(centreX, z) {
   const group = new THREE.Group();
   group.name = '硕硕和梓芸 · miniature winter companions';
-  const centreX = .20, z = .94;
+  group.position.set(centreX, 0, z);
   const leftX = centreX - .16, rightX = centreX + .16;
   const shuoshuo = createFigure({
-    coatColor: '#355c70', scarfColor: '#e7d6b7', hairColor: '#4b3028',
+    coatColor: '#315e82', scarfColor: '#c7eafa', hairColor: '#4b3028',
     hatColor: '#8b3d4a', style: 'beanie', innerSide: 1,
   });
   const ziyun = createFigure({
-    coatColor: '#b45f75', scarfColor: '#c6e3e8', hairColor: '#382a2b',
+    coatColor: '#995e83', scarfColor: '#d4edf0', hairColor: '#382a2b',
     hatColor: '#e8e1d7', style: 'long', innerSide: -1,
   });
   shuoshuo.position.set(-.16, terrainHeight(leftX, z), 0);
   ziyun.position.set(.16, terrainHeight(rightX, z), 0);
-  shuoshuo.scale.setScalar(.72);
-  ziyun.scale.setScalar(.72);
-  shuoshuo.rotation.y = -.10;
-  ziyun.rotation.y = .10;
-  group.add(shuoshuo, ziyun, createHeart());
+  shuoshuo.scale.setScalar(.91);
+  ziyun.scale.setScalar(.91);
+  shuoshuo.rotation.y = .09;
+  ziyun.rotation.y = -.09;
+  const lantern = createHeartLantern();
+  const handHeight = (shuoshuo.position.y + ziyun.position.y) / 2 + .305 * shuoshuo.scale.y;
+  lantern.position.set(0, handHeight - .115, .067);
+  group.add(shuoshuo, ziyun, lantern);
   return group;
 }

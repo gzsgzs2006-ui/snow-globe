@@ -21,9 +21,9 @@ export const polarAuroraGLSL = /* glsl */ `
     float bearing = ray.x / -ray.z;
     // A short active sector of the northern arc, with its inner folds in view
     // on narrow screens. The other sector is visible from the rear of the set.
-    float east = (.83 * auroraBell((bearing - .296) / .227)
+    float east = (.96 * auroraBell((bearing - .24) / .34)
                 + .41 * auroraBell((bearing - .120) / .106))
-               * smoothstep(-.019, .102, bearing);
+               * smoothstep(-.28, -.04, bearing);
     float arc = mix(east, .32 * auroraBell((bearing - .17) / .29), secondary);
     if (arc < .006) return vec3(0.);
     float baseAltitude = .108
@@ -73,10 +73,10 @@ export const polarAuroraGLSL = /* glsl */ `
                                  + .22 * sampleFootprint * sampleFootprint);
       float sheet = auroraBell(distanceToSheet / filteredWidth) * sheetWidth / filteredWidth;
       float crest = auroraBell((height - .65) / (1.05 + .62 * pleat));
-      vec3 silverGreen = vec3(.095, .253, .197);
-      vec3 iceBlue = vec3(.072, .157, .225);
-      vec3 lavender = vec3(.140, .112, .211);
-      vec3 colour = mix(silverGreen, iceBlue, smoothstep(.10, .73, vertical));
+      vec3 glacierCyan = vec3(.082, .35, .39);
+      vec3 iceBlue = vec3(.086, .217, .39);
+      vec3 lavender = vec3(.228, .15, .34);
+      vec3 colour = mix(glacierCyan, iceBlue, smoothstep(.10, .73, vertical));
       colour = mix(colour, lavender, .43 * pleat * smoothstep(.47, .91, vertical));
       vec3 emission = colour * (skirt * shaft + crest * mix(.10, .38, gaps))
                     + iceBlue * (.11 * skirt);

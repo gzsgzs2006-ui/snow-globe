@@ -31,15 +31,14 @@ if(renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.75));renderer.setSize(innerWidth,innerHeight);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
-  // The tiny window frames and fir needles need a full-size transmission
-  // capture to stay crisp through the glass at the default product view.
-  renderer.transmissionResolutionScale=mobile?.6:1;
+  // Retain fine facial features through the glass on narrow screens.
+  renderer.transmissionResolutionScale = mobile ? .85 : 1;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.94;renderer.outputColorSpace=THREE.SRGBColorSpace;
   const environment=createEnvironment(renderer);scene.environment=environment.texture;scene.environmentIntensity=.56;
   const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,90);
   scene.add(new THREE.HemisphereLight(0xb7cce2,0x66564b,.88));
   const key=new THREE.DirectionalLight(0xe2ebff,2.85);key.position.set(-3.7,4.8,-4.3);key.castShadow=true;key.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=5;key.shadow.camera.bottom=-4;key.shadow.camera.near=.5;key.shadow.camera.far=18;key.shadow.normalBias=.014;key.shadow.bias=-.00015;key.shadow.radius=4;key.shadow.intensity=.69;key.target.position.set(0,1.3,0);scene.add(key,key.target);
-  const rim=new THREE.DirectionalLight(0xb8cfe6,1.12);rim.position.set(-3.8,4.6,4.2);scene.add(rim);
+  const rim=new THREE.DirectionalLight(0x9cdcf4,1.28);rim.position.set(-3.8,4.6,4.2);scene.add(rim);
   const fill=new THREE.DirectionalLight(0xffdfc2,.79);fill.position.set(1,3,6);scene.add(fill);
   // Grazing bounce at the wood/snow contact reveals the carved ridges.
   const bronzeBounce = new THREE.SpotLight(0xffc79b, 16, 7, .59, .95, 2);
@@ -54,9 +53,9 @@ if(renderer) {
   const tree=createChristmasTree({height:2.90,radius:.99,seed:73});tree.group.position.set(-.30,terrainHeight(-.30,-.19),-.19);globe.add(tree.group);
   const house=createCottage({seed:27});house.group.position.set(.83,terrainHeight(.83,.30),.30);house.group.rotation.y=-.30;house.group.scale.setScalar(.91);globe.add(house.group);
   // A small pair of winter companions stands together in the foreground meadow.
-  const couple=createCoupleFigurines();couple.position.set(.20,0,.94);globe.add(couple);
+  const couple=createCoupleFigurines(.16,1.11);globe.add(couple);
   const evergreens=[];
-  for(const [x,z,height,radius,seed] of [[-1.12,-.42,1.55,.4,13],[1.10,-.65,1.65,.41,18],[.1,-1.12,1.39,.36,24],[-1.12,.50,.67,.24,52],[.95,1.02,.54,.23,42],[.05,1.31,.36,.17,93]]) {
+  for(const [x,z,height,radius,seed] of [[-1.12,-.42,1.55,.4,13],[1.10,-.65,1.65,.41,18],[.1,-1.12,1.39,.36,24],[-1.12,.50,.67,.24,52],[.95,1.02,.54,.23,42],[-.66,1.19,.34,.16,93]]) {
     const pine=createChristmasTree({height,radius,decorated:false,seed});pine.group.position.set(x,terrainHeight(x,z),z);globe.add(pine.group);evergreens.push(pine);
   }
   const interiorSnow=createInteriorSnow({count:mobile?1100:2000});globe.add(interiorSnow.points,createGlass());
@@ -92,8 +91,17 @@ if(renderer) {
     element: document.querySelector('#winter-weather'),
     onSelect: weather.select,
   });
-  let weatherVisible = !intro?.active;
-  weatherControl?.setVisible(weatherVisible);
+  const shakeButton = document.querySelector('#winter-shake');
+  shakeButton.addEventListener('click', interaction.shake);
+  let controlsVisible;
+  function updateControls() {
+    const visible = !fogDebug && !intro?.active;
+    if (controlsVisible === visible) return;
+    controlsVisible = visible;
+    shakeButton.hidden = !visible;
+    weatherControl?.setVisible(visible);
+  }
+  updateControls();
   composer.addPass(new OutputPass());
 
   function resize(){const w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -106,11 +114,7 @@ if(renderer) {
   // setup in that frame. Negative time makes exponential damping diverge.
   function animate(now){frame=0;if(disposed||contextLost||document.hidden)return;frame=requestAnimationFrame(animate);const elapsed=Math.max(0,(now-last)/1000);const dt=Math.min(elapsed,.045);last=now;time+=dt;
     interaction.update(time,dt);if(intro?.active)intro.update(elapsed);
-    const sceneRevealed = !intro?.active;
-    if (weatherVisible !== sceneRevealed) {
-      weatherVisible = sceneRevealed;
-      weatherControl?.setVisible(weatherVisible);
-    }
+    updateControls();
     const conditions = weather.update(dt);
     tree.update(time,dt);house.update(time,dt);
     atmosphere.update(time,dt,conditions);
@@ -147,7 +151,7 @@ if(renderer) {
   document.addEventListener('visibilitychange',visibility);
   window.addEventListener('pagehide',pagehide);window.addEventListener('pageshow',pageshow);
   canvas.addEventListener('webglcontextlost',contextlost);canvas.addEventListener('webglcontextrestored',contextrestored);
-  function dispose(){if(disposed)return;disposed=true;stop();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pagehide);window.removeEventListener('pageshow',pageshow);canvas.removeEventListener('webglcontextlost',contextlost);canvas.removeEventListener('webglcontextrestored',contextrestored);weatherControl?.dispose();intro?.dispose();interaction.dispose();for(const pass of composer.passes)pass.dispose?.();disposeScene(scene);environment.dispose();composer.dispose();renderer.dispose();delete window.__snowGlobe;}
+  function dispose(){if(disposed)return;disposed=true;stop();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pagehide);window.removeEventListener('pageshow',pageshow);canvas.removeEventListener('webglcontextlost',contextlost);canvas.removeEventListener('webglcontextrestored',contextrestored);shakeButton.removeEventListener('click',interaction.shake);weatherControl?.dispose();intro?.dispose();interaction.dispose();for(const pass of composer.passes)pass.dispose?.();disposeScene(scene);environment.dispose();composer.dispose();renderer.dispose();delete window.__snowGlobe;}
   start();
   if(import.meta.hot)import.meta.hot.dispose(dispose);
   // Developer controls and diagnostics, without additional on-screen UI.
