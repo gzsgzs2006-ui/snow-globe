@@ -159,20 +159,30 @@ body { overscroll-behavior: none; }
   font: 500 9px/1.4 system-ui, sans-serif;
   letter-spacing: .32em;
 }
-#couple-title strong {
-  color: #fff4e7;
+#couple-title h1 {
+  margin: 0;
+  color: #effaff;
   font: 500 clamp(20px, 2.5vw, 27px)/1.15 "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   letter-spacing: .12em;
 }
+#couple-title span::before, #couple-title span::after {
+  content: "";
+  display: inline-block;
+  width: 1.8rem;
+  height: 1px;
+  margin: 0 .8rem .3em;
+  background: linear-gradient(90deg, transparent, #b7e1f7aa);
+}
+#couple-title span::after { transform: scaleX(-1); }
 #couple-title i {
-  color: #f3a9bd;
+  color: #b3ecf4;
   font-style: normal;
   font-size: .72em;
 }
 #couple-title small {
   color: #d7e8f5;
   font: 400 10px/1.5 system-ui, sans-serif;
-  letter-spacing: .09em;
+  letter-spacing: .22em;
 }
 @media (max-height: 620px) {
   #couple-title { top: 8px; gap: 2px; }

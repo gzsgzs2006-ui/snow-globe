@@ -39,7 +39,7 @@ if(renderer) {
   const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,90);
   scene.add(new THREE.HemisphereLight(0xb7cce2,0x66564b,.88));
   const key=new THREE.DirectionalLight(0xe2ebff,2.85);key.position.set(-3.7,4.8,-4.3);key.castShadow=true;key.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=5;key.shadow.camera.bottom=-4;key.shadow.camera.near=.5;key.shadow.camera.far=18;key.shadow.normalBias=.014;key.shadow.bias=-.00015;key.shadow.radius=4;key.shadow.intensity=.69;key.target.position.set(0,1.3,0);scene.add(key,key.target);
-  const rim=new THREE.DirectionalLight(0xb8cfe6,1.12);rim.position.set(-3.8,4.6,4.2);scene.add(rim);
+  const rim=new THREE.DirectionalLight(0x9cdcf4,1.28);rim.position.set(-3.8,4.6,4.2);scene.add(rim);
   const fill=new THREE.DirectionalLight(0xffdfc2,.79);fill.position.set(1,3,6);scene.add(fill);
   // Grazing bounce at the wood/snow contact reveals the carved ridges.
   const bronzeBounce = new THREE.SpotLight(0xffc79b, 16, 7, .59, .95, 2);
@@ -54,9 +54,9 @@ if(renderer) {
   const tree=createChristmasTree({height:2.90,radius:.99,seed:73});tree.group.position.set(-.30,terrainHeight(-.30,-.19),-.19);globe.add(tree.group);
   const house=createCottage({seed:27});house.group.position.set(.83,terrainHeight(.83,.30),.30);house.group.rotation.y=-.30;house.group.scale.setScalar(.91);globe.add(house.group);
   // A small pair of winter companions stands together in the foreground meadow.
-  const couple=createCoupleFigurines();couple.position.set(.20,0,.94);globe.add(couple);
+  const couple=createCoupleFigurines(.16,1.11);globe.add(couple);
   const evergreens=[];
-  for(const [x,z,height,radius,seed] of [[-1.12,-.42,1.55,.4,13],[1.10,-.65,1.65,.41,18],[.1,-1.12,1.39,.36,24],[-1.12,.50,.67,.24,52],[.95,1.02,.54,.23,42],[.05,1.31,.36,.17,93]]) {
+  for(const [x,z,height,radius,seed] of [[-1.12,-.42,1.55,.4,13],[1.10,-.65,1.65,.41,18],[.1,-1.12,1.39,.36,24],[-1.12,.50,.67,.24,52],[.95,1.02,.54,.23,42],[-.66,1.19,.34,.16,93]]) {
     const pine=createChristmasTree({height,radius,decorated:false,seed});pine.group.position.set(x,terrainHeight(x,z),z);globe.add(pine.group);evergreens.push(pine);
   }
   const interiorSnow=createInteriorSnow({count:mobile?1100:2000});globe.add(interiorSnow.points,createGlass());
