@@ -136,3 +136,45 @@ body { overscroll-behavior: none; }
 @media (prefers-reduced-motion: reduce) {
   .winter-control, #winter-replay:not([hidden]), #winter-weather:not([hidden]) { animation: none; transition: none; }
 }
+
+
+/* Quiet editorial title: the globe remains the hero, never hidden by UI. */
+#couple-title {
+  position: fixed;
+  z-index: 3;
+  top: max(18px, env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  width: min(92vw, 520px);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  pointer-events: none;
+  text-align: center;
+  color: #f2f6ff;
+  text-shadow: 0 2px 18px #06162d, 0 1px 3px #06162d;
+}
+#couple-title span {
+  color: #c8e6f5;
+  font: 500 9px/1.4 system-ui, sans-serif;
+  letter-spacing: .32em;
+}
+#couple-title strong {
+  color: #fff4e7;
+  font: 500 clamp(20px, 2.5vw, 27px)/1.15 "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  letter-spacing: .12em;
+}
+#couple-title i {
+  color: #f3a9bd;
+  font-style: normal;
+  font-size: .72em;
+}
+#couple-title small {
+  color: #d7e8f5;
+  font: 400 10px/1.5 system-ui, sans-serif;
+  letter-spacing: .09em;
+}
+@media (max-height: 620px) {
+  #couple-title { top: 8px; gap: 2px; }
+  #couple-title small { display: none; }
+}
