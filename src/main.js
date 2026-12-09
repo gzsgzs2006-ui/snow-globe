@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createFilmFinish } from './systems/FilmFinish.js';
 import { createChristmasTree } from './components/ChristmasTree.js';
+import { createCoupleFigurines } from './components/CoupleFigurines.js';
 import { createCottage } from './components/Cottage.js';
 import { createPedestal } from './components/Pedestal.js';
 import { createTerrain, terrainHeight } from './components/Terrain.js';
@@ -52,6 +53,8 @@ if(renderer) {
   const pedestal=createPedestal();pedestal.scale.y=1.7;globe.add(pedestal,createTerrain(),createTreeGifts());
   const tree=createChristmasTree({height:2.90,radius:.99,seed:73});tree.group.position.set(-.30,terrainHeight(-.30,-.19),-.19);globe.add(tree.group);
   const house=createCottage({seed:27});house.group.position.set(.83,terrainHeight(.83,.30),.30);house.group.rotation.y=-.30;house.group.scale.setScalar(.91);globe.add(house.group);
+  // A small pair of winter companions stands together in the foreground meadow.
+  const couple=createCoupleFigurines();couple.position.set(.20,0,.94);globe.add(couple);
   const evergreens=[];
   for(const [x,z,height,radius,seed] of [[-1.12,-.42,1.55,.4,13],[1.10,-.65,1.65,.41,18],[.1,-1.12,1.39,.36,24],[-1.12,.50,.67,.24,52],[.95,1.02,.54,.23,42],[.05,1.31,.36,.17,93]]) {
     const pine=createChristmasTree({height,radius,decorated:false,seed});pine.group.position.set(x,terrainHeight(x,z),z);globe.add(pine.group);evergreens.push(pine);
