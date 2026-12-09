@@ -139,7 +139,7 @@ function createHeart() {
   });
   const heart = new THREE.Mesh(geometry, material);
   heart.name = 'A little heart between the two figurines';
-  heart.position.set(0, .40, .17);
+  heart.position.set(0, .94, .17);
   heart.scale.setScalar(.32);
   heart.castShadow = true;
   return heart;
