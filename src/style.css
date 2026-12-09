@@ -59,7 +59,7 @@ body { overscroll-behavior: none; }
   align-items: center;
   gap: .55em;
 }
-#winter-replay:not([hidden]), #winter-weather:not([hidden]) { animation: controls-appear .75s ease both; }
+#winter-shake:not([hidden]), #winter-replay:not([hidden]), #winter-weather:not([hidden]) { animation: controls-appear .75s ease both; }
 .winter-control:hover, .winter-control:focus-visible, .weather-trigger[aria-expanded="true"] {
   background: #182842ed;
   border-color: #cbdae68a;
@@ -134,7 +134,7 @@ body { overscroll-behavior: none; }
 #winter-weather-options button[aria-pressed="true"]::before { border-color: #ddcbaa; background: #ddcbaa; }
 @keyframes controls-appear { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .winter-control, #winter-replay:not([hidden]), #winter-weather:not([hidden]) { animation: none; transition: none; }
+  .winter-control, #winter-shake:not([hidden]), #winter-replay:not([hidden]), #winter-weather:not([hidden]) { animation: none; transition: none; }
 }
 
 
@@ -183,6 +183,18 @@ body { overscroll-behavior: none; }
   color: #d7e8f5;
   font: 400 10px/1.5 system-ui, sans-serif;
   letter-spacing: .22em;
+}
+@media (min-width: 1120px) and (min-aspect-ratio: 8/5) {
+  #couple-title {
+    top: max(36px, env(safe-area-inset-top, 0px) + 16px);
+    left: max(36px, env(safe-area-inset-left, 0px) + 16px);
+    width: max-content;
+    transform: none;
+    justify-items: start;
+    text-align: left;
+  }
+  #couple-title h1 { font-size: clamp(27px, 3vw, 42px); }
+  #couple-title span::before { content: none; }
 }
 @media (max-height: 620px) {
   #couple-title { top: 8px; gap: 2px; }

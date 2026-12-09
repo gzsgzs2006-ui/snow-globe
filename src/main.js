@@ -92,8 +92,17 @@ if(renderer) {
     element: document.querySelector('#winter-weather'),
     onSelect: weather.select,
   });
-  let weatherVisible = !intro?.active;
-  weatherControl?.setVisible(weatherVisible);
+  const shakeButton = document.querySelector('#winter-shake');
+  shakeButton.addEventListener('click', interaction.shake);
+  let controlsVisible;
+  function updateControls() {
+    const visible = !fogDebug && !intro?.active;
+    if (controlsVisible === visible) return;
+    controlsVisible = visible;
+    shakeButton.hidden = !visible;
+    weatherControl?.setVisible(visible);
+  }
+  updateControls();
   composer.addPass(new OutputPass());
 
   function resize(){const w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -106,11 +115,7 @@ if(renderer) {
   // setup in that frame. Negative time makes exponential damping diverge.
   function animate(now){frame=0;if(disposed||contextLost||document.hidden)return;frame=requestAnimationFrame(animate);const elapsed=Math.max(0,(now-last)/1000);const dt=Math.min(elapsed,.045);last=now;time+=dt;
     interaction.update(time,dt);if(intro?.active)intro.update(elapsed);
-    const sceneRevealed = !intro?.active;
-    if (weatherVisible !== sceneRevealed) {
-      weatherVisible = sceneRevealed;
-      weatherControl?.setVisible(weatherVisible);
-    }
+    updateControls();
     const conditions = weather.update(dt);
     tree.update(time,dt);house.update(time,dt);
     atmosphere.update(time,dt,conditions);
@@ -147,7 +152,7 @@ if(renderer) {
   document.addEventListener('visibilitychange',visibility);
   window.addEventListener('pagehide',pagehide);window.addEventListener('pageshow',pageshow);
   canvas.addEventListener('webglcontextlost',contextlost);canvas.addEventListener('webglcontextrestored',contextrestored);
-  function dispose(){if(disposed)return;disposed=true;stop();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pagehide);window.removeEventListener('pageshow',pageshow);canvas.removeEventListener('webglcontextlost',contextlost);canvas.removeEventListener('webglcontextrestored',contextrestored);weatherControl?.dispose();intro?.dispose();interaction.dispose();for(const pass of composer.passes)pass.dispose?.();disposeScene(scene);environment.dispose();composer.dispose();renderer.dispose();delete window.__snowGlobe;}
+  function dispose(){if(disposed)return;disposed=true;stop();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pagehide);window.removeEventListener('pageshow',pageshow);canvas.removeEventListener('webglcontextlost',contextlost);canvas.removeEventListener('webglcontextrestored',contextrestored);shakeButton.removeEventListener('click',interaction.shake);weatherControl?.dispose();intro?.dispose();interaction.dispose();for(const pass of composer.passes)pass.dispose?.();disposeScene(scene);environment.dispose();composer.dispose();renderer.dispose();delete window.__snowGlobe;}
   start();
   if(import.meta.hot)import.meta.hot.dispose(dispose);
   // Developer controls and diagnostics, without additional on-screen UI.

@@ -225,6 +225,7 @@ export function createInteraction({ canvas, camera, pivot, targets, onShake }) {
   });
 
   return {
+    shake: triggerShake,
     update(time, dt) {
       if (!pointers.size) {
         const yawDamping = Math.exp(-dt * 4.8), pitchDamping = Math.exp(-dt * 7);
