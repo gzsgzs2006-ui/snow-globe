@@ -31,9 +31,8 @@ if(renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.75));renderer.setSize(innerWidth,innerHeight);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
-  // The tiny window frames and fir needles need a full-size transmission
-  // capture to stay crisp through the glass at the default product view.
-  renderer.transmissionResolutionScale=mobile?.6:1;
+  // Retain fine facial features through the glass on narrow screens.
+  renderer.transmissionResolutionScale = mobile ? .85 : 1;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.94;renderer.outputColorSpace=THREE.SRGBColorSpace;
   const environment=createEnvironment(renderer);scene.environment=environment.texture;scene.environmentIntensity=.56;
   const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,90);

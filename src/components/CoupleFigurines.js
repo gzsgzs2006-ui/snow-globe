@@ -73,7 +73,7 @@ function createFigure({ coatColor, scarfColor, hairColor, hatColor, style, inner
   mesh(figure, new THREE.SphereGeometry(.139, 28, 20), skin, [0, .525, .006], [1, 1.04, .96]);
   for (const side of [-1, 1]) {
     mesh(figure, new THREE.SphereGeometry(.027, 12, 10), skin, [side * .132, .505, .005], [1, 1.12, .72]);
-    mesh(figure, new THREE.SphereGeometry(.012, 12, 10), eyes, [side * .048, .535, .133], [1, 1.12, .55]);
+    mesh(figure, new THREE.SphereGeometry(.014, 12, 10), eyes, [side * .048, .535, .133], [1, 1.12, .55]);
     mesh(figure, new THREE.SphereGeometry(.018, 12, 10), blush, [side * .083, .477, .119], [1.18, .72, .55]);
   }
   mesh(figure, new THREE.SphereGeometry(.010, 10, 8), skin, [0, .495, .139], [.9, .8, .7]);
@@ -134,19 +134,18 @@ function createHeartLantern() {
     bevelSize: .008, bevelThickness: .006, curveSegments: 12,
   });
   const material = new THREE.MeshPhysicalMaterial({
-    color: '#ffd3b2', emissive: '#ff9866', emissiveIntensity: 1.45,
-    roughness: .22, metalness: .16, clearcoat: 1, clearcoatRoughness: .1,
+    color: '#df6677', emissive: '#ff604e', emissiveIntensity: .85,
+    roughness: .27, clearcoat: 1, clearcoatRoughness: .15,
   });
-  const heart = new THREE.Mesh(geometry, material);
   const lantern = new THREE.Group();
   lantern.name = 'Shared heart lantern';
-  heart.scale.setScalar(.72);
-  lantern.add(heart);
-
   const brass = new THREE.MeshStandardMaterial({
     color: '#e6be83', metalness: .74, roughness: .28,
   });
-  mesh(lantern, new THREE.CylinderGeometry(.021, .027, .016, 12), brass, [0, .047, .007]);
+  // The brass rim gives the glowing glass a readable silhouette at a distance.
+  mesh(lantern, geometry, brass, [0, 0, -.005], [1, 1, .64]);
+  mesh(lantern, geometry, material, [0, 0, .005], [.86, .86, .69]);
+  mesh(lantern, new THREE.CylinderGeometry(.021, .027, .016, 12), brass, [0, .052, .007]);
   tube(lantern, [[-.021, .048, .007], [-.03, .093, .007], [0, .115, .007],
     [.03, .093, .007], [.021, .048, .007]], brass, .005);
   return lantern;
